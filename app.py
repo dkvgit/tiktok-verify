@@ -1,5 +1,5 @@
 ﻿import os, secrets, requests
-from flask import Flask, redirect, request, session, render_template_string
+from flask import Flask, redirect, request, session, render_template_string, send_from_directory
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET", secrets.token_hex(16))
@@ -14,12 +14,24 @@ HTML = """
 <h1>LingDay — English Learning</h1>
 {% if user %}<p>Привет, {{ user.display_name }}!</p>{% endif %}
 <p><a href="/login">Continue with TikTok</a></p>
+{% if user %}
+<h2>Upload video</h2>
+<form action="/upload" method="post" enctype="multipart/form-data">
+  <input type="file" name="video" accept="video/mp4,video/mov" required>
+  <button type="submit">Upload to TikTok</button>
+</form>
+{% endif %}
 </body></html>
 """
 
 @app.route("/")
 def index():
     return render_template_string(HTML, user=session.get("user"))
+
+@app.route("/tiktokm07nHZ02yWPIReS2wWM7jfVo6krMOCdr.txt")
+def tiktok_verify():
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)),
+                               "tiktokm07nHZ02yWPIReS2wWM7jfVo6krMOCdr.txt")
 
 @app.route("/login")
 def login():
