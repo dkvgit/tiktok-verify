@@ -73,6 +73,15 @@ def callback():
     user = r2.json().get("data", {}).get("user", {})
     session["user"] = user
     return redirect("/")
+@app.route("/terms.html")
+def terms():
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "terms.html")
+
+@app.route("/privacy.html")
+def privacy():
+    return send_from_directory(os.path.dirname(os.path.abspath(__file__)), "privacy.html")
+
+
 
 @app.route("/upload", methods=["POST"])
 def upload():
